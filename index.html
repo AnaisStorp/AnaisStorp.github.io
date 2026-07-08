@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anais Storp — Data Science & AI portfolio. Data Scientist, ML Engineer and aspiring Forward Deployed Engineer with a French-German dual background.">
+  <title>Anais Storp — Data Science × Engineering</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* ============ RESET & TOKENS ============ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #101214;
+      --bg-card: #14171a;
+      --border: #23282e;
+      --text: #e8eaed;
+      --text-muted: #9aa3ad;
+      --accent: #2dd4bf;            /* teal */
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-glow: rgba(45, 212, 191, 0.35);
+      --mono: 'JetBrains Mono', monospace;
+      --radius: 14px;
+      --nav-h: 64px;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--accent); color: #06201c; }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: none; }
+
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    section { padding: 88px 0; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-label::after { content: ''; height: 1px; width: 56px; background: var(--accent); opacity: 0.5; }
+
+    h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 32px; }
+    h3 { font-weight: 600; letter-spacing: -0.01em; }
+
+    /* ============ SCROLL REVEAL ============ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation: none !important; }
+    }
+
+    /* ============ NAVBAR ============ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    nav.scrolled { border-bottom-color: var(--border); }
+
+    .nav-inner {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent) !important;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-cta:hover { background: var(--accent-soft); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    @media (max-width: 780px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-right: none;
+        border-radius: var(--radius) 0 0 var(--radius);
+        padding: 24px 32px;
+        gap: 18px;
+        transform: translateX(110%);
+        transition: transform 0.3s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: calc(var(--nav-h) + 40px) 0 60px;
+    }
+
+    #particles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% 45%, transparent 30%, var(--bg) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-greeting {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .hero-tagline .x { color: var(--accent); font-weight: 600; margin: 0 8px; }
+
+    .hero-sub {
+      max-width: 560px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06201c;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-langs {
+      margin-top: 48px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .hero-langs span::before { content: '● '; color: var(--accent); font-size: 0.6rem; vertical-align: 2px; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+    /* ============ ABOUT ============ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-text p { color: var(--text-muted); margin-bottom: 18px; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+
+    .about-facts {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+    }
+    .fact { display: flex; gap: 14px; align-items: flex-start; }
+    .fact i {
+      color: var(--accent);
+      width: 22px;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .fact .fact-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .fact .fact-value { font-weight: 600; font-size: 0.95rem; }
+
+    /* ============ EDUCATION TIMELINE ============ */
+    #education { background: var(--bg-soft); }
+
+    .timeline { position: relative; margin-top: 8px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(var(--accent), var(--border));
+    }
+
+    .tl-item {
+      position: relative;
+      padding-left: 48px;
+      padding-bottom: 44px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .tl-item h3 { font-size: 1.15rem; margin-bottom: 2px; }
+    .tl-place { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; margin-bottom: 10px; }
+    .tl-place i { margin-right: 6px; font-size: 0.8rem; }
+    .tl-item p { color: var(--text-muted); font-size: 0.94rem; max-width: 640px; }
+
+    .tl-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 4px 11px;
+      border-radius: 100px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+    }
+
+    /* ============ EXPERIENCE ============ */
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .exp-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .exp-header { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+    .exp-header h3 { font-size: 1.3rem; }
+    .exp-header h3 span { color: var(--accent); }
+    .exp-date { font-family: var(--mono); font-size: 0.82rem; color: var(--text-muted); align-self: center; }
+
+    .exp-role { color: var(--text-muted); font-weight: 500; margin-bottom: 18px; }
+
+    .exp-context {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .exp-context strong { color: var(--text); }
+
+    .exp-card ul { list-style: none; display: grid; gap: 12px; margin-bottom: 22px; }
+    .exp-card ul li { padding-left: 26px; position: relative; color: var(--text-muted); font-size: 0.95rem; }
+    .exp-card ul li::before {
+      content: '\f105';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+    }
+
+    /* ============ SKILLS ============ */
+    #skills { background: var(--bg-soft); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .skill-card h3 {
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .skill-card h3 i { color: var(--accent); }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tags .tag { background: rgba(255,255,255,0.04); color: var(--text-muted); border-color: var(--border); }
+    .skill-tags .tag:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ============ PROJECTS ============ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-thumb {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: var(--accent);
+      background:
+        radial-gradient(circle at 20% 30%, var(--accent-soft), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.10), transparent 60%),
+        var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+
+    .project-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .project-body h3 { font-size: 1.08rem; margin-bottom: 10px; }
+    .project-body p { color: var(--text-muted); font-size: 0.9rem; flex: 1; margin-bottom: 16px; }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+
+    .project-links { display: flex; gap: 16px; }
+    .project-links a {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s ease;
+    }
+    .project-links a:hover { color: var(--accent); }
+
+    /* ============ WHY FDE ============ */
+    #why-fde {
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 0%, var(--accent-soft), transparent 70%),
+        var(--bg-soft);
+      text-align: center;
+    }
+    .fde-inner { max-width: 720px; margin: 0 auto; }
+    #why-fde .section-label { justify-content: center; }
+    #why-fde .section-label::before { content: ''; height: 1px; width: 56px; background: var(--accent); opacity: 0.5; }
+
+    .fde-statement {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .fde-statement em { color: var(--accent); font-style: normal; }
+    .fde-inner > p { color: var(--text-muted); margin-bottom: 36px; }
+
+    .fde-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      text-align: left;
+    }
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .pillar i { color: var(--accent); font-size: 1.2rem; margin-bottom: 12px; }
+    .pillar h3 { font-size: 0.95rem; margin-bottom: 6px; }
+    .pillar p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ============ CONTACT ============ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-intro p { color: var(--text-muted); margin-bottom: 28px; }
+
+    .contact-channels { display: grid; gap: 14px; }
+    .channel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .channel:hover { border-color: var(--accent); transform: translateX(4px); }
+    .channel i { color: var(--accent); font-size: 1.15rem; width: 24px; text-align: center; }
+    .channel small { display: block; color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      gap: 18px;
+    }
+    .contact-form label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: grid;
+      gap: 7px;
+    }
+    .contact-form input, .contact-form textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease;
+      resize: vertical;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer .footer-socials { display: flex; justify-content: center; gap: 22px; margin-bottom: 14px; }
+    footer .footer-socials a { color: var(--text-muted); font-size: 1.15rem; transition: color 0.2s ease, transform 0.2s ease; }
+    footer .footer-socials a:hover { color: var(--accent); transform: translateY(-2px); }
+    footer .heart { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">anais<span>.storp</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#why-fde">Why FDE</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <p class="hero-greeting">Bonjour · Hallo · Hello — I'm</p>
+        <h1>Anais Storp</h1>
+        <p class="hero-tagline">Data Science<span class="x">×</span>Engineering<span class="x">×</span>Cross-Cultural Problem Solving</p>
+        <p class="hero-sub">
+          MSc Data Science &amp; AI for Business student at École Polytechnique × HEC Paris, currently a
+          Machine Learning research intern at Safran Tech. I build ML systems that solve real problems —
+          and I want to deploy them where they matter: with clients, in the field.
+          <strong style="color: var(--accent); font-weight: 600;">Actively looking for my next internship.</strong>
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Get in touch</a>
+          <a href="assets/STORP_Anais_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Resume</a>
+        </div>
+        <div class="hero-langs" aria-label="Languages">
+          <span>Français — native</span>
+          <span>Deutsch — native</span>
+          <span>English — C1</span>
+          <span>Español — B1</span>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="container">
+        <p class="section-label reveal">01 · About</p>
+        <h2 class="reveal">Two cultures, one engineer</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I grew up in <strong>Munich, Germany</strong> in a <strong>French-German family</strong>, spent my
+              first year of university in <strong>Montreal, Canada</strong>, and completed my Bachelor's and
+              Master's studies in <strong>Paris</strong>. Moving between languages, education systems, and ways
+              of working isn't something I adapted to — it's my default setting.
+            </p>
+            <p>
+              That background shaped how I work: I switch contexts quickly, communicate technical ideas to
+              non-technical audiences in three languages, and I'm comfortable being dropped into unfamiliar
+              environments and figuring things out. It's exactly the skillset that
+              <strong>forward-deployed and client-facing engineering roles</strong> demand — being the bridge
+              between an engineering team and the people whose problems they're solving.
+            </p>
+            <p>
+              I'm a <strong>scientist by training, engineer by practice</strong>: my Bachelor's at Sorbonne
+              was in Chemistry with a Data Science &amp; AI minor, and I built my engineering toolkit through
+              real projects, certifications, and daily discipline — including <strong>daily LeetCode
+              practice</strong>. Today I'm studying <strong>Data Science &amp; AI for Business at École
+              Polytechnique × HEC Paris</strong> and working as a <strong>Machine Learning research intern
+              at Safran Tech</strong>.
+            </p>
+            <p>
+              What drives me is a <strong>dynamic environment</strong> where I have to challenge myself and
+              keep up every day. I feel most inspired around people with exceptional skillsets — and I genuinely
+              enjoy being around people, building links and relationships. Outside of work you'll find me
+              building Technic Lego sets, on a tennis court, or spending time with my family.
+            </p>
+          </div>
+          <aside class="about-facts reveal" aria-label="Quick facts">
+            <div class="fact">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <div><div class="fact-label">Based in</div><div class="fact-value">Paris, France</div></div>
+            </div>
+            <div class="fact">
+              <i class="fa-solid fa-flag" aria-hidden="true"></i>
+              <div><div class="fact-label">Background</div><div class="fact-value">French 🇫🇷 · German 🇩🇪</div></div>
+            </div>
+            <div class="fact">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              <div><div class="fact-label">Currently</div><div class="fact-value">MSc DS &amp; AI for Business, X-HEC · ML Research Intern @ Safran Tech</div></div>
+            </div>
+            <div class="fact">
+              <i class="fa-solid fa-language" aria-hidden="true"></i>
+              <div><div class="fact-label">Languages</div><div class="fact-value">FR &amp; DE native · EN C1 · ES B1</div></div>
+            </div>
+            <div class="fact">
+              <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+              <div><div class="fact-label">Target roles</div><div class="fact-value">Data Scientist · ML Engineer · Forward Deployed Engineer</div></div>
+            </div>
+            <div class="fact">
+              <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+              <div><div class="fact-label">Looking for</div><div class="fact-value">Internship — data science / ML / forward-deployed</div></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education">
+      <div class="container">
+        <p class="section-label reveal">02 · Education</p>
+        <h2 class="reveal">Academic journey</h2>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <p class="tl-date">Sep 2025 — Present</p>
+            <h3>M.Sc. Data Science &amp; Artificial Intelligence for Business</h3>
+            <p class="tl-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>École Polytechnique × HEC Paris — Palaiseau / Jouy-en-Josas, France</p>
+            <p>
+              Joint program combining Polytechnique's quantitative and machine learning rigor with HEC's
+              business strategy training. Completed 8+ courses in machine learning, deep learning, database
+              management and Python/R programming; analysed 5+ real-world datasets in 4-person teams,
+              presenting results to faculty and peers through data visualisation.
+            </p>
+            <div class="tl-tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">Database Management</span>
+              <span class="tag">Business Strategy</span>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <p class="tl-date">Sep 2022 — Jun 2025</p>
+            <h3>B.Sc. Chemistry, Data Science &amp; AI</h3>
+            <p class="tl-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Sorbonne Université — Paris, France</p>
+            <p>
+              Major in Chemistry: 20+ laboratory experiments using spectroscopic analysis and titration —
+              rigorous scientific method, hands-on. Minor in Data Science &amp; AI: developed 3+ database
+              systems with SQL and Python and built visualisations for 10+ datasets. This is where the
+              scientist-to-engineer transition began.
+            </p>
+            <div class="tl-tags">
+              <span class="tag">Chemistry</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Scientific Method</span>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <p class="tl-date">2024 — Present</p>
+            <h3>Certificates — completed &amp; in progress</h3>
+            <p class="tl-place"><i class="fa-solid fa-certificate" aria-hidden="true"></i>Harvard (edX) · Google Cloud · MITx</p>
+            <p>
+              <strong style="color: var(--text);">Completed:</strong> Harvard University (edX) — Data Science
+              with Python, Machine Learning &amp; AI (Jan–Apr 2024): implemented ML algorithms (KNN, Naive
+              Bayes) reaching 85%+ classification accuracy across 5+ projects with regression, classification
+              and cross-validation.<br>
+              <strong style="color: var(--text);">In progress:</strong> Google Cloud Professional Data
+              Engineer certification, and MITx — Data Analysis: Statistical Modeling and Computation in
+              Applications.
+            </p>
+            <div class="tl-tags">
+              <span class="tag">HarvardX ✓</span>
+              <span class="tag">Google Cloud Data Engineer — in progress</span>
+              <span class="tag">MITx Statistical Modeling — in progress</span>
+            </div>
+          </div>
+
+          <div class="tl-item reveal">
+            <p class="tl-date">2021 — 2022</p>
+            <h3>Complément de Formation — Preparatory Year</h3>
+            <p class="tl-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Université de Montréal — Montreal, Canada</p>
+            <p>
+              First year of university abroad in North America — an early immersion in a third academic
+              culture and a bilingual French-English environment, before returning to Paris for my Bachelor's.
+            </p>
+            <div class="tl-tags">
+              <span class="tag">International</span>
+              <span class="tag">North America</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience">
+      <div class="container">
+        <p class="section-label reveal">03 · Experience</p>
+        <h2 class="reveal">Where I've worked</h2>
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <h3><span>Safran Tech</span> — Research &amp; Technology Center</h3>
+            <span class="exp-date">Apr 2026 — Aug 2026</span>
+          </div>
+          <p class="exp-role">Research Intern — Machine Learning for Materials Science · Paris, France</p>
+
+          <div class="exp-context">
+            <strong>Context:</strong> Safran is a leading international high-technology group operating in
+            <strong>aerospace propulsion, aircraft equipment, and defense</strong> — think jet engines, landing
+            gear, avionics, and space systems. Safran Tech is its central research center. Working there means
+            operating in a complex, safety-critical engineering environment where precision and rigor are
+            non-negotiable — and translating ML results for domain experts who aren't data scientists.
+          </div>
+
+          <ul>
+            <li>Developing and benchmarking machine learning models to predict the creep rupture life of nickel-based single-crystal superalloys from chemical composition, temperature and stress</li>
+            <li>Designed and compared several learned embedding architectures in PyTorch (MLP, self-attention) against an XGBoost baseline, evaluated with R², RMSE and RMSLE</li>
+            <li>Implemented uncertainty quantification and Rashomon-set analysis to assess prediction reliability in a small-data regime</li>
+            <li>Structured a reproducible codebase (Python, Git/GitLab) and presented results to supervisors and materials-science domain experts</li>
+          </ul>
+
+          <div class="tl-tags">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">Uncertainty Quantification</span>
+            <span class="tag">Git/GitLab</span>
+            <span class="tag">Aerospace &amp; Defense</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills">
+      <div class="container">
+        <p class="section-label reveal">04 · Skills</p>
+        <h2 class="reveal">Toolbox</h2>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3><i class="fa-solid fa-code" aria-hidden="true"></i>Programming</h3>
+            <div class="skill-tags">
+              <span class="tag">Python — advanced</span>
+              <span class="tag">SQL — advanced</span>
+              <span class="tag">Scala</span>
+              <span class="tag">R</span>
+              <span class="tag">HTML</span>
+              <span class="tag">Daily LeetCode practice</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="fa-solid fa-brain" aria-hidden="true"></i>ML / AI</h3>
+            <div class="skill-tags">
+              <span class="tag">PyTorch</span>
+              <span class="tag">XGBoost</span>
+              <span class="tag">scikit-learn</span>
+              <span class="tag">pandas</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Feature engineering</span>
+              <span class="tag">Time-series CV</span>
+              <span class="tag">Uncertainty quantification</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Data Viz</h3>
+            <div class="skill-tags">
+              <span class="tag">matplotlib</span>
+              <span class="tag">Plotly</span>
+              <span class="tag">seaborn</span>
+              <span class="tag">Data storytelling</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Tools &amp; Data Engineering</h3>
+            <div class="skill-tags">
+              <span class="tag">Git / GitLab</span>
+              <span class="tag">Apache Spark</span>
+              <span class="tag">LaTeX</span>
+              <span class="tag">Google Cloud — cert. in progress</span>
+              <span class="tag">Excel / Office</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3><i class="fa-solid fa-people-arrows" aria-hidden="true"></i>Human Skills</h3>
+            <div class="skill-tags">
+              <span class="tag">Trilingual communication</span>
+              <span class="tag">Cross-functional collaboration</span>
+              <span class="tag">Presenting to non-technical audiences</span>
+              <span class="tag">Cross-cultural fluency</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects">
+      <div class="container">
+        <p class="section-label reveal">05 · Projects</p>
+        <h2 class="reveal">Selected work</h2>
+        <div class="projects-grid">
+
+          <article class="project-card reveal">
+            <div class="project-thumb" aria-hidden="true"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <div class="project-body">
+              <p class="project-badge">ENS Data Challenge · Top 7% of ~1,250 teams · 2026</p>
+              <h3>QRT — Asset Allocation Performance Forecasting</h3>
+              <p>
+                Binary classification of next-day asset return signs from 20-day price and signed-volume
+                history (527k training rows). Engineered 400+ features across six packs, pruned to a compact
+                25-feature set for out-of-distribution transfer. Built rolling-block time-series CV to prevent
+                temporal leakage and a magnitude-weighted XGBoost ensemble blended in rank space with linear
+                challengers under a rare-switch arbitration scheme. Team of 2.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">XGBoost</span>
+                <span class="tag">Feature Engineering</span>
+                <span class="tag">Time-Series CV</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AnaisStorp"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+                <a href="[PLACEHOLDER-WRITEUP-URL]"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Write-up</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i></div>
+            <div class="project-body">
+              <p class="project-badge">Database Management Project · 2026</p>
+              <h3>Connected Component Finder — Distributed Graphs in Spark</h3>
+              <p>
+                Implemented the CCF connected-components algorithm (iterative MapReduce) in Apache Spark
+                across four variants — Python and Scala, each with the RDD and DataFrame APIs. Benchmarked
+                scalability on synthetic and real-world SNAP graphs, validating correctness against the
+                reference paper. Team of 2.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Apache Spark</span>
+                <span class="tag">Scala</span>
+                <span class="tag">PySpark</span>
+                <span class="tag">Distributed Computing</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AnaisStorp"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb" aria-hidden="true"><i class="fa-solid fa-dumbbell"></i></div>
+            <div class="project-body">
+              <p class="project-badge">Personal Project</p>
+              <h3>GENFORM — Data-Driven Ergonomic Analysis</h3>
+              <p>
+                Reusable, modular Python library translating ergonomic and biomechanical models from
+                scientific papers into code for adjustable fitness equipment design. Clean, reproducible
+                pipeline on ANSUR II (the US Army anthropometric reference dataset), with configurable
+                sensitivity analyses and automated visual reports to evaluate design trade-offs.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">pandas</span>
+                <span class="tag">Scientific Computing</span>
+                <span class="tag">Sensitivity Analysis</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AnaisStorp"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-thumb" aria-hidden="true"><i class="fa-solid fa-city"></i></div>
+            <div class="project-body">
+              <p class="project-badge">Client Case Study · In progress</p>
+              <h3>Vélib' Rebalancing — A Forward-Deployed Case Study</h3>
+              <p>
+                Treating Paris's bike-share operator as a client: from stakeholder problem framing
+                (station stockouts and dockouts frustrate riders and cost revenue) to demand forecasting
+                on open Vélib' station data, delivered as an operational decision-support dashboard plus
+                an executive-style write-up — run end-to-end like a real client engagement, not a notebook.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Forecasting</span>
+                <span class="tag">Streamlit</span>
+                <span class="tag">Open Data</span>
+                <span class="tag">Client framing</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/AnaisStorp"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY FORWARD DEPLOYED ============ -->
+    <section id="why-fde">
+      <div class="container fde-inner">
+        <p class="section-label reveal">06 · Why Forward Deployed</p>
+        <p class="fde-statement reveal">
+          The best models are worthless if they never leave the notebook.
+          I want to be where <em>engineering meets the real world</em>.
+        </p>
+        <p class="reveal">
+          Forward-deployed engineering is the job I've been unknowingly training for my whole life:
+          deep technical work, embedded with clients, translating between the people who build and the
+          people who need. Growing up between France and Germany — and studying across three countries —
+          taught me to read a room in any language, adapt fast, and earn trust across cultures.
+          That's the core of the role.
+        </p>
+        <div class="fde-pillars">
+          <div class="pillar reveal">
+            <i class="fa-solid fa-gears" aria-hidden="true"></i>
+            <h3>Technical depth</h3>
+            <p>ML, data engineering, and statistics rigorous enough to build production-grade solutions, not demos.</p>
+          </div>
+          <div class="pillar reveal">
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <h3>Client empathy</h3>
+            <p>Every project I've done ended in front of an audience — materials scientists at Safran, faculty at X-HEC. I present to the people who use the work, not just the people who grade it.</p>
+          </div>
+          <div class="pillar reveal">
+            <i class="fa-solid fa-earth-europe" aria-hidden="true"></i>
+            <h3>Cultural bridge</h3>
+            <p>Trilingual, tri-cultural, and at home in unfamiliar contexts — deployment is my comfort zone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="container">
+        <p class="section-label reveal">07 · Contact</p>
+        <h2 class="reveal">Let's talk</h2>
+        <div class="contact-grid">
+          <div class="contact-intro reveal">
+            <p>
+              I'm <strong style="color: var(--text);">actively looking for my next internship</strong> in
+              data science, machine learning, or forward-deployed engineering — in French, German, or
+              English. The fastest way to reach me is email.
+            </p>
+            <div class="contact-channels">
+              <a class="channel" href="mailto:anaisstorp@gmail.com">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>Email<small>anaisstorp@gmail.com</small></span>
+              </a>
+              <a class="channel" href="https://www.linkedin.com/in/anais-storp-711aa922b/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                <span>LinkedIn<small>anais-storp</small></span>
+              </a>
+              <a class="channel" href="https://github.com/AnaisStorp" target="_blank" rel="noopener">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub<small>AnaisStorp</small></span>
+              </a>
+            </div>
+          </div>
+          <form class="contact-form reveal" id="contactForm" aria-label="Contact form">
+            <label>Name
+              <input type="text" name="name" required autocomplete="name" placeholder="Your name">
+            </label>
+            <label>Email
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label>Message
+              <textarea name="message" rows="5" required placeholder="Hi Anais, ..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-socials">
+      <a href="mailto:anaisstorp@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/anais-storp-711aa922b/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+      <a href="https://github.com/AnaisStorp" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+    </div>
+    <p>© 2026 Anais Storp · Built with plain HTML, CSS &amp; JS <span class="heart">♥</span> Paris</p>
+  </footer>
+
+  <script>
+    // ---------- Sticky navbar shadow ----------
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // ---------- Mobile menu ----------
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+      navToggle.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.querySelector('i').className = 'fa-solid fa-bars';
+    }));
+
+    // ---------- Scroll reveal ----------
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ---------- Active nav link ----------
+    const sections = document.querySelectorAll('main section[id]');
+    const linkMap = new Map();
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => linkMap.set(a.getAttribute('href').slice(1), a));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const link = linkMap.get(entry.target.id);
+        if (link && entry.isIntersecting) {
+          document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => spy.observe(s));
+
+    // ---------- Contact form (mailto fallback) ----------
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const subject = encodeURIComponent('Portfolio contact from ' + f.name.value);
+      const body = encodeURIComponent(f.message.value + '\n\n— ' + f.name.value + ' (' + f.email.value + ')');
+      window.location.href = 'mailto:anaisstorp@gmail.com?subject=' + subject + '&body=' + body;
+    });
+
+    // ---------- Particle background ----------
+    (function () {
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let particles = [], w, h, raf;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.offsetWidth;
+        h = canvas.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function init() {
+        resize();
+        const count = Math.min(Math.floor(w * h / 16000), 90);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.6
+        }));
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        const LINK = 130;
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(45, 212, 191, 0.5)';
+          ctx.fill();
+        }
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const d = Math.hypot(dx, dy);
+            if (d < LINK) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = 'rgba(45, 212, 191, ' + (0.14 * (1 - d / LINK)) + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      init();
+      if (reduceMotion) {
+        tick(); cancelAnimationFrame(raf); // draw one static frame
+      } else {
+        tick();
+        // Pause when hero is off-screen to save CPU
+        new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) { cancelAnimationFrame(raf); tick(); }
+          else cancelAnimationFrame(raf);
+        }).observe(canvas);
+      }
+      window.addEventListener('resize', init);
+    })();
+  </script>
+</body>
+</html>
